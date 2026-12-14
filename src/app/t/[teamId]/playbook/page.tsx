@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PlayAnimation } from "@/components/PlayAnimation";
+import { PlayRules } from "@/components/PlayRules";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -87,6 +88,7 @@ export default async function PlaybookPage({
                     <CardDescription>{play.summary}</CardDescription>
                   </CardHeader>
                   <CardContent>
+                    <PlayRules play={play} />
                     <PlayAnimation play={play} />
                   </CardContent>
                 </Card>

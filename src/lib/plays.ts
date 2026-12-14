@@ -50,6 +50,10 @@ export type Play = {
   name: string;
   /// One sentence on what the play is for.
   summary: string;
+  /// Optional rules a kid can say back, shown as a numbered list above the
+  /// animation. A play that is a set of moves (Pick and Roll) needs none; an
+  /// offense that is a way of moving (Easy Motion) is its rules.
+  rules?: readonly string[];
   frames: readonly PlayFrame[];
 };
 
@@ -69,10 +73,64 @@ const LEFT_LAYUP: CourtPoint = { x: 22, y: 6 };
 /// an inbounder is drawn standing on it.
 const INBOUNDER: CourtPoint = { x: 37, y: 2.2 };
 
-/// The seeded library — nine simple plays a youth team can actually run — in
+/// The seeded library — ten simple plays a youth team can actually run — in
 /// the order the coach's picker lists it. More plays than a playbook holds, so
 /// picking five is a real choice.
 export const PLAY_LIBRARY: readonly Play[] = [
+  {
+    id: "easy-motion",
+    name: "Easy Motion",
+    summary:
+      "A motion offense for first-time players: no plays to remember, just three rules everyone follows over and over.",
+    rules: [
+      "Spread out. Stand on a spot, far away from your teammates.",
+      "Pass and go. After you pass, run to the basket with your hand up.",
+      "Fill the empty spot. If nobody passes it back, run out to the empty spot. If a spot next to you is empty, slide over to it.",
+    ],
+    frames: [
+      {
+        players: [TOP, RIGHT_WING, LEFT_WING, RIGHT_CORNER, LEFT_CORNER],
+        ball: 0,
+        caption: "Everyone spreads out on a spot. 1 has the ball up top.",
+      },
+      {
+        players: [TOP, RIGHT_WING, LEFT_WING, RIGHT_CORNER, LEFT_CORNER],
+        ball: 1,
+        caption: "1 passes to 2.",
+      },
+      {
+        players: [RIGHT_LAYUP, RIGHT_WING, LEFT_WING, RIGHT_CORNER, LEFT_CORNER],
+        ball: 1,
+        caption: "Pass and go: 1 runs to the basket with a hand up.",
+      },
+      {
+        players: [LEFT_CORNER, RIGHT_WING, TOP, RIGHT_CORNER, LEFT_WING],
+        ball: 1,
+        caption:
+          "2 doesn't pass it back, so 1 runs out to the empty corner. 3 and 5 slide over to fill the empty spots.",
+      },
+      {
+        players: [LEFT_CORNER, RIGHT_WING, TOP, RIGHT_CORNER, LEFT_WING],
+        ball: 2,
+        caption: "2 passes to 3 up top. Same rules again!",
+      },
+      {
+        players: [LEFT_CORNER, RIGHT_WING, TOP, RIGHT_CORNER, LEFT_WING],
+        ball: 4,
+        caption: "3 passes to 5.",
+      },
+      {
+        players: [LEFT_CORNER, RIGHT_WING, LEFT_LAYUP, RIGHT_CORNER, LEFT_WING],
+        ball: 4,
+        caption: "Pass and go: 3 runs to the basket with a hand up.",
+      },
+      {
+        players: [LEFT_CORNER, RIGHT_WING, LEFT_LAYUP, RIGHT_CORNER, LEFT_WING],
+        ball: 2,
+        caption: "3 is open! 5 passes it right back for a layup.",
+      },
+    ],
+  },
   {
     id: "give-and-go",
     name: "Give and Go",
