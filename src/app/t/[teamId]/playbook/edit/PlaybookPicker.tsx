@@ -2,6 +2,7 @@
 
 import { LibraryPicker } from "@/components/LibraryPicker";
 import { PlayAnimation } from "@/components/PlayAnimation";
+import { PlayRules } from "@/components/PlayRules";
 import { MAX_PLAYBOOK_PLAYS, type Play } from "@/lib/plays";
 
 import { savePlaybookAction } from "./actions";
@@ -31,7 +32,12 @@ export function PlaybookPicker({
       fieldName="play"
       action={savePlaybookAction}
       saveLabel="Save playbook"
-      renderPreview={(play) => <PlayAnimation play={play} />}
+      renderPreview={(play) => (
+        <>
+          <PlayRules play={play} />
+          <PlayAnimation play={play} />
+        </>
+      )}
     />
   );
 }

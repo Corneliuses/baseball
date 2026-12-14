@@ -65,6 +65,19 @@ describe("PlaybookPage", () => {
     expect(html).not.toContain("/playbook/edit");
   });
 
+  it("lists a play's rules above its animation, and none for a play without them", async () => {
+    getTeamPlaybook.mockResolvedValue(["easy-motion", "give-and-go"]);
+
+    const html = await render();
+
+    expect(html).toContain("The rules");
+    expect(html).toContain("Pass and go.");
+    expect(html.indexOf("Pass and go.")).toBeLessThan(
+      html.indexOf('data-play-court="easy-motion"'),
+    );
+    expect(html.match(/The rules/g)).toHaveLength(1);
+  });
+
   it("reminds families to learn every position", async () => {
     expect(await render()).toContain("Make sure your child knows all the positions");
   });

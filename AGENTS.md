@@ -869,7 +869,7 @@ production — the dev command can prompt, generate new migrations, and reset th
   endpoint **and** `userId`: the endpoint is unique table-wide, so without the user filter
   it would be a fine deletion key for anyone who learned one.
 - **The play library is code, and a team's playbook is only ids into it.** `PLAY_LIBRARY`
-  (`src/lib/plays.ts`) seeds nine simple youth plays, each a few frames of five players and
+  (`src/lib/plays.ts`) seeds ten simple youth plays, each a few frames of five players and
   a ball holder in feet on `court-geometry`'s half court; `Team.playbook` stores the ids the
   coach ticked, at most `MAX_PLAYBOOK_PLAYS` (5), in library order. Never rename a play's
   `id` — a team that chose it silently loses it — and don't add a `Play` table to edit
@@ -882,6 +882,10 @@ production — the dev command can prompt, generate new migrations, and reset th
   prefers reduced motion (then Back/Next step through it). It spends **no banana** — the
   rim is court-line white and the ball the team's primary — because a playbook page holds
   up to five courts and design-plan §2's budget is one per screen.
+  A play may carry `rules`: a few sentences a kid can say back, drawn by `PlayRules` as a
+  numbered list above the animation on the playbook page and in the picker's preview.
+  `easy-motion` is the one that needs them, because a motion offense is a way of moving
+  rather than a sequence to memorize; set plays leave the field out and render nothing.
 - **At-home skills are the playbook again, for one kid with no hoop.** `SKILL_LIBRARY`
   (`src/lib/skills.ts`) seeds nine solo drills (slides, one-hand control, backspin at a
   wall spot, wraps, crossovers…), each a few frames of one kid and an optional ball seen

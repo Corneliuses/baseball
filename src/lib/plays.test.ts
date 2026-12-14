@@ -16,8 +16,9 @@ import {
 } from "./plays";
 
 describe("PLAY_LIBRARY", () => {
-  it("seeds nine simple plays, more than a playbook holds", () => {
+  it("seeds ten simple plays, more than a playbook holds", () => {
     expect(PLAY_LIBRARY.map((play) => play.name)).toEqual([
+      "Easy Motion",
       "Give and Go",
       "Pick and Roll",
       "Pass and Cut",
@@ -74,6 +75,51 @@ describe("PLAY_LIBRARY", () => {
       }
     },
   );
+});
+
+describe("Easy Motion", () => {
+  const play = getPlay("easy-motion")!;
+
+  it("is a handful of short rules, not a set of moves to memorize", () => {
+    expect(play.rules).toBeDefined();
+    expect(play.rules!.length).toBeGreaterThan(0);
+    expect(play.rules!.length).toBeLessThanOrEqual(3);
+    for (const rule of play.rules!) {
+      expect(rule.trim()).not.toBe("");
+    }
+  });
+
+  it("starts five-out and ends with the cutter getting the ball", () => {
+    const first = play.frames[0];
+    const last = play.frames[play.frames.length - 1];
+    // Spread out: nobody closer than 10 ft to anybody else at the start.
+    for (let i = 0; i < 5; i++) {
+      for (let j = i + 1; j < 5; j++) {
+        const a = first.players[i];
+        const b = first.players[j];
+        expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(10);
+      }
+    }
+    // The last pass goes to someone right by the basket (x 25, y ~5).
+    const catcher = last.players[last.ball];
+    expect(Math.hypot(catcher.x - 25, catcher.y - 5)).toBeLessThan(6);
+  });
+
+  it("every cut is pass-and-go: only the player who just passed runs to the basket", () => {
+    for (let i = 1; i < play.frames.length; i++) {
+      const before = play.frames[i - 1];
+      const after = play.frames[i];
+      after.players.forEach((point, index) => {
+        const wasNear = Math.hypot(before.players[index].x - 25, before.players[index].y - 5) < 6;
+        const isNear = Math.hypot(point.x - 25, point.y - 5) < 6;
+        if (!wasNear && isNear) {
+          // The cutter passed on the frame before, and doesn't have it now.
+          expect(play.frames[i - 2]?.ball, `frame ${i}`).toBe(index);
+          expect(after.ball).not.toBe(index);
+        }
+      });
+    }
+  });
 });
 
 describe("resolvePlaybook", () => {
